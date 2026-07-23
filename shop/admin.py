@@ -1,0 +1,22 @@
+from django.contrib import admin
+
+from .models import Clothes , Category
+
+@admin.register(Clothes)
+class ClothesAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'title',
+        'price',
+        'size',
+        'created_at',
+        'update_at',
+        'is_active'
+    )
+    search_fields = ('id', 'title',)
+    list_display_links =  ('id', 'title',)
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name',)

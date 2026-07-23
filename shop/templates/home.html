@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style=" display: flex; align-items: center; flex-direction: column; gap: 20px; ">
+    {% for cloth in clothes %}
+    <a href="{% url 'detail' %}">
+        <div style="max-width: 600px; width: 100%; display: flex; gap: 20px; border: 1px solid black;">
+            <img src="{{ cloth.image.url }}" alt="" width="200">
+            <div>
+                <h2>{{ cloth.title }}</h2>
+                <p>{{ cloth.description }}</p>
+                <b>Цена: </b> <span>{{ cloth.price }}</span> <br>
+                <b>Размер: </b> <span>{{ cloth.size }}</span>
+
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+{% endblock %}
