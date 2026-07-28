@@ -1,9 +1,14 @@
 from django.db import models
+from django.utils.safestring import mark_safe
 
 
 
 class Category(models.Model):
     name = models.CharField(max_length=200,verbose_name="Называние")
+
+    class Meta:
+        verbose_name = "Категория"
+        verbose_name_plural = "Категории"
 
     def __str__(self):
         return self.name
@@ -11,19 +16,27 @@ class Category(models.Model):
 
 
 class Clothes(models.Model):
-    title = models.CharField(max_length=200, verbose_name="Называние", null=True)
-    category = models.ForeignKey(Category,on_delete=models.PROTECT, related_name="clothes")
-    image = models.ImageField(verbose_name="Изображение", null = True)
-    description = models.TextField( verbose_name="Описание" )
-    price = models.DecimalField(max_digits=8,decimal_places=2, verbose_name="Цена")
-    size = models.IntegerField(verbose_name="Размер")
-    created_at = models.DateTimeField(auto_now_add=True)
-    update_at = models.DateTimeField(auto_now=True)
-    is_active = models.BooleanField(default=True)
-    color = models.CharField(blank=True)
-    year = models.IntegerField()
+    title = models.CharField(max_length=200, verbose_name="Называние",blank=True, null=True)
+    category = models.ForeignKey(Category,on_delete=models.PROTECT,blank=True,null=True, related_name="clothes")
+    image = models.ImageField(verbose_name="Изображение",blank=True, null = True)
+    description = models.TextField(blank=True,verbose_name="Описание")
+    price = models.DecimalField(blank=True,max_digits=8,null=True,decimal_places=2, verbose_name="Цена")
+    size = models.IntegerField(blank=True,null=True,verbose_name="Размер")
+    created_at = models.DateTimeField(blank=True,null=True,auto_now_add=True)
+    update_at = models.DateTimeField(blank=True,null=True,auto_now=True)
+    is_active = models.BooleanField(blank=True,null=True,default=True)
+    color = models.CharField(null=True,blank=True)
+    year = models.IntegerField(null=True,blank=True)
 
+
+    def foto(self):
+        if self.image:
+            return mark_safe(f'<img src="{self.image.url}" alt="" width="70" height="70">')
+        return "нет фото"
+    foto.short_description = "Фото"
+    
     class Meta:
+        ordering = ('-created_at',)
         verbose_name = "Одежда"
         verbose_name_plural = "Одежды"
 
