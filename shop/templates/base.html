@@ -1,15 +1,53 @@
+{% load static%}
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
+</head>
+
 <body>
+    <header>
+        <nav class=" navbar bg-dark border-bottom border-body" data-bs-theme="dark">
+            <ul class="container nav justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Категории</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">О нас</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="  ">Контакты</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link" href="{% url 'cloth_create' %}">Создать</a>
+                </li>
 
-    <h1 style="text-align: center;">All products</h1>
+                <form method="get" class="input-group mb-3">
+                    <input name="q" type="text" class="form-control" placeholder="Recipient’s username"
+                        aria-label="Recipient’s username" aria-describedby="button-addon2">
+                    <button class="btn btn-outline-secondary" type="button" id="button-addon2">Button</button>
+                </form>
 
-    {% block content %} {% endblock %}
+
+            </ul>
+        </nav>
+    </header>
+
+    {% block content %}
+
+    {% endblock %}
 
 </body>
+
 </html>
