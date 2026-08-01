@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3 mt-5">
+            <label for="exampleInputEmail1" class="form-label">Называние Товара</label>
+            <input value="{{ cloth.title }}" name="title" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            <label for="exampleInputEmail1" class="form-label">Описание</label>
+            <input value="{{cloth.description}}" name="description" type="text" class="form-control" id="exampleInputEmail1"
+                aria-describedby="emailHelp">
+        </div>
+        <button type="submit"> Обновить  </button>
+
+       
+    </form>
+
+{% endblock %}

@@ -13,18 +13,30 @@
                     style="height: 300px; object-fit: cover;">
                 {% else %}
                 <p style="height: 300px; display: flex; justify-content: center; align-items: center;">нет фото</p>
-                {% endif  %}
+                {% endif %}
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">{{ cloth.title | title }}</h5>
-                   
+
 
                     <p class="card-text text-muted">
                         {{ cloth.description | truncatechars:60 }}
                     </p>
+                    <div>
+                        <a href=" " class="btn btn-dark mt-auto">
+                            Подробнее
+                        </a>
 
-                    <a href=" " class="btn btn-dark mt-auto">
-                        Подробнее
-                    </a>
+                        <div>
+                            
+                            <a href="{%  url 'cloth_delete' cloth.id %}">
+                              удалить
+                            </a>
+                             <a href="{%  url 'cloth_update' cloth.id %}">
+                              изменить
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>

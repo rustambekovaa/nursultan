@@ -1,7 +1,23 @@
 {% extends 'base.html' %}
 
-
 {% block content %}
-   
 
-{% endblock  %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3 mt-5">
+            <label for="exampleInputEmail1" class="form-label">Называние Товара</label>
+            <input name="title" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            <label for="exampleInputEmail1" class="form-label">Описание</label>
+            <input name="description" type="text" class="form-control" id="exampleInputEmail1"
+                aria-describedby="emailHelp">
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 30px;">
+            <button style="padding: 10px 20px; " class="btn btn-dark mt-auto"><a
+                    style="text-decoration: none; color: white;" href="{% url 'cloth_create' %}">Сохранить
+                    продукт</a></button>
+        </div>
+    </form>
+
+{% endblock %}
