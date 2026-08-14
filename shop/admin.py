@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Clothes , Category
+from .models import Clothes , Category, Color
 
 @admin.register(Clothes)
 class ClothesAdmin(admin.ModelAdmin):
@@ -22,4 +22,9 @@ class ClothesAdmin(admin.ModelAdmin):
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
+    list_display = ( 'id','name',)
+
+
+@admin.register(Color)
+class ColorAdmin(admin.ModelAdmin):
     list_display = ( 'id','name',)

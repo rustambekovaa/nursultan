@@ -21,19 +21,15 @@
                     <p class="card-text text-muted">
                         {{ cloth.description | truncatechars:60 }}
                     </p>
-                    <div>
-                        <a href=" " class="btn btn-dark mt-auto">
+                    <div style="display: flex; align-items:center; justify-content: space-between;">
+                        <a href="{% url 'cloth_detail' cloth.id %}" style="width: 180px;" class=" btn btn-dark mt-auto">
                             Подробнее
                         </a>
-
-                        <div>
-                            
-                            <a href="{%  url 'cloth_delete' cloth.id %}">
-                              удалить
-                            </a>
-                             <a href="{%  url 'cloth_update' cloth.id %}">
-                              изменить
-                            </a>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <a href="{% url 'cloth_delete' cloth.id %}"><img style="width: 40px; height: 40px;"
+                                    src="../static/icons/183730576816366515785442.svg" alt=""></a>
+                            <a href="{% url 'cloth_update' cloth.id %}"><img style="width: 30px; height: 35px;"
+                                    src="../static/icons/90064238216276584603773.svg" alt=""></a>
                         </div>
                     </div>
 
